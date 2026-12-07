@@ -48,6 +48,21 @@
 .tech-db[open] .tech-db-cue{transform:rotate(45deg)}
 .tech-db .tech-db-status{margin:0;padding:10px 14px;border-top:1px solid #304953}
 @media(max-width:520px){.tech-db summary{min-height:159px}.tech-db-title{font-size:26px}.tech-db-chase{left:min(48%,136px);height:174px}}
+</style><style>
+.archive.classified{padding:0;min-width:0;background:transparent;border-color:#554835}
+.classified summary{display:block;position:relative;isolation:isolate;min-height:164px;padding:23px 13px;cursor:pointer;list-style:none}
+.classified summary::-webkit-details-marker{display:none}
+.classified summary:focus-visible{outline:2px solid #efd39b;outline-offset:4px;border-radius:5px}
+.classified-title{position:relative;z-index:1;display:block;width:max-content;max-width:100%;color:#e4ca93;font:900 24px/.9 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;transform:rotate(-4deg);transform-origin:left bottom;text-shadow:2px 2px #4c3420}
+.classified-title span{display:block}
+.classified-title span+span{margin-top:6px;color:#cc9f62}
+.classified summary:hover .classified-title,.classified[open] .classified-title{color:#ffebbb}
+.classified-stamp{position:absolute;top:12px;left:4px;width:164px;max-width:100%;height:82px;opacity:.65;pointer-events:none}
+.classified-vault{position:absolute;z-index:2;left:min(46%,112px);bottom:3px;width:auto;height:152px;max-width:56%;object-fit:contain;object-position:left bottom;pointer-events:none;filter:drop-shadow(-3px 5px 6px #000a)}
+.classified-cue{position:absolute;z-index:3;left:14px;bottom:11px;color:#e4ca93;font-size:19px;font-weight:700;line-height:1}
+.classified[open] .classified-cue{transform:rotate(45deg)}
+.classified .classified-status{margin:0;padding:10px 14px;border-top:1px solid #554835}
+@media(max-width:520px){.classified summary{min-height:159px}.classified-title{font-size:28px}.classified-vault{left:min(47%,129px);height:148px}}
 </style></head><body><header><div class="logo"><img class="publisher-image" src="short-circuit-logo.webp" alt="Short Circuit Stories" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>⚡ SHORT CIRCUIT<br>STORIES</span></div><nav aria-label="Main navigation"><a href="#episodes">Episodes</a><a href="#archives">Archives</a><a href="#library">My library</a></nav></header><main><section class="hero"><img class="hero-art" src="night-shift-banner-retro.png" alt="Night Shift banner featuring Trent Goldwing, Ian 2.0, Remi 2.0, Chase Emery and Cole Álvarez" fetchpriority="high"><div class="hero-copy"><div class="eyebrow">SHORT CIRCUIT STORIES PRESENTS</div><h1>Night Shift<span>Hollow Weapons</span></h1><p class="muted">Science fiction · Horror · Comedy</p><p class="season-caption">Season One: Origins</p><a class="button" href="episode-01.html">Read Episode 01</a> <button class="secondary" id="save">+ My library</button></div></section><section id="episodes"><h2>Season One: Origins</h2><p class="muted">23 episodes · Season One</p><div class="rail" id="rail"></div><button class="secondary" id="showEpisodes" type="button" aria-expanded="false" aria-controls="rail">Show all 23 episodes</button></section><section id="archives"><h2>Beyond the story</h2><div class="archives"><details class="archive dossier">
   <summary>
     <span class="dossier-title"><span>Character</span> <span>Dossiers</span></span>
@@ -56,7 +71,15 @@
     <span class="dossier-cue" aria-hidden="true">+</span>
   </summary>
   <p class="muted dossier-status">Coming soon</p>
-</details><div class="archive">Classified archives<p class="muted">Coming soon</p></div><details class="archive tech-db">
+</details><details class="archive classified">
+  <summary>
+    <span class="classified-title"><span>Classified</span> <span>Archives</span></span>
+    <svg class="classified-stamp" viewBox="0 0 164 82" aria-hidden="true" focusable="false" fill="none" stroke="#866643"><g transform="rotate(-4 82 41)"><path d="M5 18h148v54H5z" stroke-width="1.6" stroke-dasharray="19 2 6 1"/><path d="M9 22h140v46H9z" stroke-width=".7"/><path d="M13 63h126M13 26h122" stroke-dasharray="4 2"/><path d="m13 76 7-6m4 6 7-6m4 6 7-6m4 6 7-6m4 6 7-6m4 6 7-6"/></g></svg>
+    <img class="classified-vault" src="classified-vault-cutout.png" alt="" loading="lazy" decoding="async">
+    <span class="classified-cue" aria-hidden="true">+</span>
+  </summary>
+  <p class="muted classified-status">Coming soon</p>
+</details><details class="archive tech-db">
   <summary>
     <span class="tech-db-title"><span>Technology</span> <span>Database</span></span>
     <svg class="tech-db-traces" viewBox="0 0 190 104" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"><path d="M7 32h10l12-12h85l15 15h50M7 63h16l7 7h118l9-9h22M28 84h36l8-8h28l9 9h36M46 94h66l8-8h59M141 14h32l8 8" stroke-width="1.3"/><path d="M8 40v14m4-14v8m4-8v5M154 75v5m4-8v8m4-11v11" opacity=".8"/><circle cx="7" cy="32" r="2"/><circle cx="28" cy="84" r="2"/><circle cx="179" cy="61" r="2"/><path d="M13 30v-9h9m146 67h12v-9" stroke-width="2"/></svg>
