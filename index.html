@@ -63,6 +63,30 @@
 .classified[open] .classified-cue{transform:rotate(45deg)}
 .classified .classified-status{margin:0;padding:10px 14px;border-top:1px solid #554835}
 @media(max-width:520px){.classified summary{min-height:159px}.classified-title{font-size:28px}.classified-vault{left:min(47%,129px);height:148px}}
+</style><style>
+#archives .archives{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+#archives .archive{align-self:start;padding:0;min-width:0;background:transparent}
+#archives .archive summary{display:flex;align-items:center;min-height:164px;padding:16px 12px;position:relative;isolation:isolate}
+#archives .archive summary > :is(.dossier-title,.tech-db-title,.classified-title,.transmissions-title){margin:0 0 10px;font-size:23px;z-index:1}
+#archives .archive summary > :is(.dossier-splatter,.tech-db-traces,.classified-stamp,.transmissions-wave){top:50%;transform:translateY(-57%);width:58%;max-width:145px;height:auto}
+#archives .archive summary > :is(.dossier-razor,.tech-db-chase,.classified-vault,.transmissions-radio){position:absolute;left:auto;right:-5px;bottom:0;width:58%;max-width:146px;height:177px;object-fit:contain;object-position:right bottom;z-index:2;pointer-events:none}
+#archives .archive summary > .classified-vault{right:-9px;bottom:-4px;width:65%;max-width:174px;height:182px;transform:scale(1.08);transform-origin:right bottom}
+#archives .archive summary > .transmissions-radio{right:0;max-width:143px;object-position:right center}
+#archives .transmissions{border-color:#4b4358}
+.transmissions summary{cursor:pointer;list-style:none}
+.transmissions summary::-webkit-details-marker{display:none}
+.transmissions summary:focus-visible{outline:2px solid #d7c6f1;outline-offset:4px;border-radius:5px}
+.transmissions-title{position:relative;display:block;width:max-content;color:#d9c9ed;font:800 23px/.94 "Bahnschrift","Arial Narrow",sans-serif;text-transform:uppercase;text-shadow:2px 2px #493757}
+.transmissions-title span{display:block}
+.transmissions-title span+span{margin-top:5px;font-size:.76em;color:#c6a7e5}
+.transmissions summary:hover .transmissions-title,.transmissions[open] .transmissions-title{color:#fff1ff}
+.transmissions-wave{position:absolute;z-index:0;left:5px;color:#8a6ab0;opacity:.62;pointer-events:none}
+.transmissions-radio{filter:drop-shadow(-3px 5px 6px #000a)}
+.transmissions-cue{position:absolute;z-index:3;left:14px;bottom:11px;color:#d0b7ed;font-size:19px;font-weight:700;line-height:1}
+.transmissions[open] .transmissions-cue{transform:rotate(45deg)}
+.transmissions .transmissions-status{margin:0;padding:10px 14px;border-top:1px solid #4b4358}
+@media(max-width:980px){#archives .archives{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#archives .archives{grid-template-columns:1fr}#archives .archive summary{min-height:155px;padding-right:17px;padding-left:17px}#archives .archive summary > :is(.dossier-title,.tech-db-title,.classified-title,.transmissions-title){font-size:26px}#archives .archive summary > :is(.dossier-razor,.tech-db-chase,.classified-vault,.transmissions-radio){right:9%;height:164px}#archives .archive summary > .classified-vault{right:-4px;height:170px}}
 </style></head><body><header><div class="logo"><img class="publisher-image" src="short-circuit-logo.webp" alt="Short Circuit Stories" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>⚡ SHORT CIRCUIT<br>STORIES</span></div><nav aria-label="Main navigation"><a href="#episodes">Episodes</a><a href="#archives">Archives</a><a href="#library">My library</a></nav></header><main><section class="hero"><img class="hero-art" src="night-shift-banner-retro.png" alt="Night Shift banner featuring Trent Goldwing, Ian 2.0, Remi 2.0, Chase Emery and Cole Álvarez" fetchpriority="high"><div class="hero-copy"><div class="eyebrow">SHORT CIRCUIT STORIES PRESENTS</div><h1>Night Shift<span>Hollow Weapons</span></h1><p class="muted">Science fiction · Horror · Comedy</p><p class="season-caption">Season One: Origins</p><a class="button" href="episode-01.html">Read Episode 01</a> <button class="secondary" id="save">+ My library</button></div></section><section id="episodes"><h2>Season One: Origins</h2><p class="muted">23 episodes · Season One</p><div class="rail" id="rail"></div><button class="secondary" id="showEpisodes" type="button" aria-expanded="false" aria-controls="rail">Show all 23 episodes</button></section><section id="archives"><h2>Beyond the story</h2><div class="archives"><details class="archive dossier">
   <summary>
     <span class="dossier-title"><span>Character</span> <span>Dossiers</span></span>
@@ -87,4 +111,15 @@
     <span class="tech-db-cue" aria-hidden="true">+</span>
   </summary>
   <p class="muted tech-db-status">Coming soon</p>
-</details><div class="archive">Lost transmissions<p class="muted">Coming soon</p></div></div></section><section id="library"><h2>My library</h2><p id="libraryStatus" class="muted"></p></section></main><footer><img class="franchise-emblem" src="night-shift-logo.webp" alt="Night Shift emblem" hidden onload="this.hidden=false">Published by Short Circuit Stories</footer><script src="episodes.js"></script></body></html>
+</details><details class="archive transmissions">
+  <summary>
+    <span class="transmissions-title"><span>Lost</span> <span>Transmissions</span></span>
+    <svg class="transmissions-wave" viewBox="0 0 144 92" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+      <path d="M5 12h134v65H5zM5 32h134M5 56h134M32 12v65m26-65v65m27-65v65m27-65v65" opacity=".36"/>
+      <path d="M4 47h12l4-5 5 12 5-20 6 24 5-15 5 5h8l7-28 7 48 6-34 6 19 4-6h9l5-12 4 19 5-7h17l3-4 4 8 4-4h5" stroke-width="2"/>
+    </svg>
+    <img class="transmissions-radio" src="lost-transmissions-relay.png" alt="" loading="lazy" decoding="async">
+    <span class="transmissions-cue" aria-hidden="true">+</span>
+  </summary>
+  <p class="muted transmissions-status">Coming soon</p>
+</details></div></section><section id="library"><h2>My library</h2><p id="libraryStatus" class="muted"></p></section></main><footer><img class="franchise-emblem" src="night-shift-logo.webp" alt="Night Shift emblem" hidden onload="this.hidden=false">Published by Short Circuit Stories</footer><script src="episodes.js"></script></body></html>
