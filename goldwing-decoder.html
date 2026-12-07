@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{margin:0}header{border-bottom:1px solid var(--line);padding:16px max(16px,calc((100% - 1040px)/2));display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}a{color:var(--blue)}header span{font:13px monospace;color:var(--amber)}main{max-width:1080px;margin:auto;padding:24px 16px}.eyebrow{color:var(--amber);font:13px monospace;margin:0 0 5px}h1{font:700 34px Georgia,serif;margin:0 0 14px}.bench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:24px;align-items:start}svg{width:100%;display:block;user-select:none;aspect-ratio:1;max-width:610px;margin:auto;overflow:visible}.ring-hit{touch-action:none;pointer-events:all;-webkit-tap-highlight-color:transparent}
 .controls{display:grid;gap:14px}.section{border-top:1px solid var(--line);padding:12px 0 0}h2{font-size:15px;margin:0 0 9px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.split{justify-content:space-between}.angle{font:700 17px monospace;color:var(--blue);min-width:78px;text-align:right}
 button,select{font:inherit;color:inherit;border:1px solid #566b72;border-radius:5px;background:#202a2e;min-height:42px;padding:6px 10px}button{cursor:pointer}button:hover,select:hover{background:#2b3b40}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:default}#live[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 4px}.muted{color:var(--muted);font-size:13px;min-height:1.35em;margin:7px 0 0}.window{font:700 23px monospace;color:var(--amber);min-width:2ch}.pair,.mark{font:700 14px monospace;color:var(--blue)}.turn{min-width:44px;font-size:19px}.ring{cursor:grab}.ring:active{cursor:grabbing}svg text{pointer-events:none}.nudge{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row label{font-size:14px;color:var(--muted)}
+#wheel{touch-action:none;overscroll-behavior:contain}
 @media(max-width:720px){.bench{grid-template-columns:1fr;gap:8px}main{max-width:540px;padding-top:16px}h1{font-size:28px;margin-bottom:7px}.controls{gap:10px}}
 </style>
 <header><span>SHORT CIRCUIT STORIES</span><a href="index.html#episodes">Episodes</a><a href="episode-02.html">Goldwing Legacy</a></header>
@@ -174,6 +175,10 @@ function pointerAngle(event){
   const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
   return Math.hypot(p.x-mid,p.y-mid)<34 ? null : mod(Math.atan2(p.x-mid,mid-p.y)*180/Math.PI,360);
 }
+// Lock native scrolling for touches that begin on a ring, even off the rim.
+svg.addEventListener('touchmove',e=>{
+  if(e.cancelable&&e.target.closest('[data-ring]'))e.preventDefault();
+},{passive:false});
 svg.addEventListener('pointerdown',e=>{
   const r=rings[e.target.closest('[data-ring]')?.dataset?.ring], a=pointerAngle(e);
   if(!r||drag||a===null||(e.pointerType==='mouse'&&e.button!==0))return;
