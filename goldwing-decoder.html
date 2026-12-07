@@ -161,8 +161,7 @@ function draw(){
     r.readout.textContent=numberAt(r,r.position);
     r.pair.textContent='Sight: '+alphabet[mod(ray-r.position)];
   }
-  // The compass card is engraved into the case; only the needle follows north.
-  turn(-heading,el('north-needle')); turn(sightAngle(),el('bearing-pointer'));
+  turn(-heading,el('face')); turn(-heading,el('north-needle')); turn(sightAngle(),el('bearing-pointer'));
   el('heading-value').textContent=directions[mod(Math.round(heading/45),8)]+' '+mod(Math.round(heading),360)+'°';
 }
 function feedback(r,count) {
