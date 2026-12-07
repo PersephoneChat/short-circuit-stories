@@ -93,12 +93,16 @@ function label(parent,r,a,str,fill,size,extra = {}) {
   const [x,y] = xy(r,a);
   return node('text',{x,y,fill,'font-size':size,'font-weight':700,'font-family':'monospace','text-anchor':'middle','dominant-baseline':'central',...extra},parent,str);
 }
+function inwardLabel(parent,r,a,str,fill,size) {
+  const [x,y] = xy(r,a);
+  return label(parent,r,a,str,fill,size,{transform:`rotate(${a+180} ${x} ${y})`});
+}
 function numberAt(r, i) { return mod(r.datum - 1 + i) + 1; }
 const turn = (a,g) => g.setAttribute('transform', `rotate(${a} ${mid} ${mid})`);
 for (const [key,r] of Object.entries(rings)) {
   const plate = el('plate');
   node('path',{d:sector(r.inner,r.outer,0,359.999),fill:'url(#insert)'},plate);
-  for (let i=0;i<36;i++) label(plate,r.number,i*step,numberAt(r,i),'#fff0cd',18);
+  for (let i=0;i<36;i++) inwardLabel(plate,r.number,i*step,numberAt(r,i),'#fff0cd',18);
   const g = r.group = node('g',{'data-ring':key,class:'ring'},el('rings'));
   // An actual opening in the upper drawing exposes the stationary plate.
   node('path',{d:sector(r.inner,r.outer,4.25,355.75),fill:'url(#steel)',stroke:'#798a90','stroke-width':1.2},g);
@@ -114,7 +118,7 @@ for (const [key,r] of Object.entries(rings)) {
   node('path',{d:sector(r.letter+12,r.outer-1,4.25,355.75),fill:'none',stroke:'#75878d','stroke-width':.75},g);
   for(let i=0;i<36;i++){
     const a = i*step;
-    label(g,r.letter,a,alphabet[i],i===0?r.color:'#e8eceb',18);
+    inwardLabel(g,r.letter,a,alphabet[i],i===0?r.color:'#e8eceb',18);
     const [x1,y1]=xy(r.letter-10,a-5),[x2,y2]=xy(r.letter+11,a-5);
     node('line',{x1,y1,x2,y2,stroke:'#73858a','stroke-width':.75},g);
     const [tx,ty]=xy(r.outer-3,a-5),[ex,ey]=xy(r.outer-7,a-5);
