@@ -20,7 +20,11 @@ button,select{font:inherit;color:inherit;border:1px solid #566b72;border-radius:
 <svg id="wheel" viewBox="0 0 528 528" role="img" aria-label="Steel decoder with a center compass and two independently rotating letter and number rings">
 <defs>
 <radialGradient id="chassis"><stop stop-color="#68736b"/><stop offset=".79" stop-color="#353e39"/><stop offset=".97" stop-color="#171d1a"/><stop offset="1" stop-color="#a8a99a"/></radialGradient>
-<linearGradient id="steel" x2="90%" y2="100%"><stop stop-color="#68736c"/><stop offset=".26" stop-color="#404944"/><stop offset=".62" stop-color="#252f2d"/><stop offset=".83" stop-color="#414942"/><stop offset="1" stop-color="#635b4b"/></linearGradient>
+<linearGradient id="silver" x2="90%" y2="100%"><stop stop-color="#a4aca7"/><stop offset=".22" stop-color="#686f70"/><stop offset=".45" stop-color="#454f53"/><stop offset=".69" stop-color="#303739"/><stop offset=".89" stop-color="#656e70"/><stop offset="1" stop-color="#949890"/></linearGradient>
+<linearGradient id="gold" x2="90%" y2="100%"><stop stop-color="#aa8745"/><stop offset=".23" stop-color="#7f5e2a"/><stop offset=".47" stop-color="#62491e"/><stop offset=".7" stop-color="#433520"/><stop offset=".9" stop-color="#83602c"/><stop offset="1" stop-color="#b78e47"/></linearGradient>
+<radialGradient id="edge-tarnish"><stop offset=".52" stop-color="#191c19" stop-opacity="0"/><stop offset=".81" stop-color="#28231c" stop-opacity=".06"/><stop offset=".91" stop-color="#292119" stop-opacity=".42"/><stop offset=".974" stop-color="#1a1b19" stop-opacity=".76"/><stop offset="1" stop-color="#372c22" stop-opacity=".25"/></radialGradient>
+<radialGradient id="oxide-silver"><stop stop-color="#151e22" stop-opacity=".82"/><stop offset=".55" stop-color="#293334" stop-opacity=".59"/><stop offset="1" stop-color="#202d2f" stop-opacity="0"/></radialGradient>
+<radialGradient id="oxide-gold"><stop stop-color="#293022" stop-opacity=".9"/><stop offset=".54" stop-color="#493a22" stop-opacity=".67"/><stop offset="1" stop-color="#62421e" stop-opacity="0"/></radialGradient>
 <linearGradient id="insert"><stop stop-color="#755d46"/><stop offset=".5" stop-color="#322b24"/><stop offset="1" stop-color="#5b4936"/></linearGradient>
 <radialGradient id="scorch"><stop stop-color="#151411" stop-opacity=".9"/><stop offset=".6" stop-color="#352419" stop-opacity=".55"/><stop offset="1" stop-color="#39291b" stop-opacity="0"/></radialGradient>
 <pattern id="scratches" width="116" height="83" patternUnits="userSpaceOnUse">
@@ -68,8 +72,8 @@ const mod = (n, d = 36) => ((n % d) + d) % d;
 const nearest = angle => mod(Math.round(angle / step));
 const directions = ['N','NE','E','SE','S','SW','W','NW'];
 const rings = {
-  outer:{initial:0, position:0, inner:188, outer:249, letter:205, number:232, datum:30, color:'#ffd18d'},
-  inner:{initial:16, position:16, inner:115, outer:186, letter:134, number:163, datum:30, color:'#9fdee7'}
+  outer:{initial:0, position:0, inner:188, outer:249, letter:205, number:232, datum:30, finish:'silver', rim:'#aaaeb0', color:'#fff2cf'},
+  inner:{initial:16, position:16, inner:115, outer:186, letter:134, number:163, datum:30, finish:'gold', rim:'#b69351', color:'#ffeea5'}
 };
 let heading = 0, bearing = 0, mode = 'manual', request = 0, timer, received = false, drag;
 const supportsHaptics = typeof navigator.vibrate === 'function';
@@ -105,9 +109,19 @@ for (const [key,r] of Object.entries(rings)) {
   for (let i=0;i<36;i++) inwardLabel(plate,r.number,i*step,numberAt(r,i),'#fff0cd',18);
   const g = r.group = node('g',{'data-ring':key,class:'ring'},el('rings'));
   // An actual opening in the upper drawing exposes the stationary plate.
-  node('path',{d:sector(r.inner,r.outer,4.25,355.75),fill:'url(#steel)',stroke:'#798a90','stroke-width':1.2},g);
-  node('path',{d:sector(r.inner,r.letter+12,355.74,364.26),fill:'url(#steel)'},g);
-  node('path',{d:sector(r.inner,r.outer,4.25,355.75),fill:'url(#scratches)'},g);
+  const metal=sector(r.inner,r.outer,4.25,355.75), bridge=sector(r.inner,r.letter+12,355.74,364.26);
+  const finish=`url(#${r.finish})`, clipId=`metal-${key}`;
+  node('path',{d:metal,fill:finish,stroke:r.rim,'stroke-width':1.2},g);
+  node('path',{d:bridge,fill:finish},g);
+  const clip=node('clipPath',{id:clipId},g);
+  node('path',{d:metal},clip);node('path',{d:bridge},clip);
+  const wear=node('g',{'clip-path':`url(#${clipId})`},g);
+  node('circle',{cx:mid,cy:mid,r:r.outer,fill:'url(#edge-tarnish)'},wear);
+  for(const [a,dist,width,height] of [[22,3,39,14],[61,22,33,19],[112,4,54,19],[151,32,35,17],[191,7,41,16],[227,21,62,18],[268,4,38,19],[312,16,50,17],[342,3,33,15]]) {
+    const [cx,cy]=xy(r.outer-dist,a);
+    node('ellipse',{cx,cy,rx:width,ry:height,transform:`rotate(${a} ${cx} ${cy})`,fill:`url(#oxide-${r.finish})`},wear);
+  }
+  node('circle',{cx:mid,cy:mid,r:r.outer,fill:'url(#scratches)',opacity:.93},wear);
   if(key==='outer'){
     const [cx,cy]=xy(246,305);
     const maskId='scorch-clip';
@@ -118,7 +132,7 @@ for (const [key,r] of Object.entries(rings)) {
   node('path',{d:sector(r.letter+12,r.outer-1,4.25,355.75),fill:'none',stroke:'#75878d','stroke-width':.75},g);
   for(let i=0;i<36;i++){
     const a = i*step;
-    inwardLabel(g,r.letter,a,alphabet[i],i===0?r.color:'#e8eceb',18);
+    inwardLabel(g,r.letter,a,alphabet[i],i===0?r.color:'#f7f0df',18);
     const [x1,y1]=xy(r.letter-10,a-5),[x2,y2]=xy(r.letter+11,a-5);
     node('line',{x1,y1,x2,y2,stroke:'#73858a','stroke-width':.75},g);
     const [tx,ty]=xy(r.outer-3,a-5),[ex,ey]=xy(r.outer-7,a-5);
