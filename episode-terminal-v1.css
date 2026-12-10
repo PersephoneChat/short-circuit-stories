@@ -1,0 +1,60 @@
+.reader-bottom .puzzle-open{min-height:44px;white-space:nowrap;color:var(--accent);padding-inline:8px}
+.reader-bottom .puzzle-open[hidden],.reader-bottom #next[hidden]{display:none}
+.episode-puzzle{box-sizing:border-box;width:min(100% - 28px,560px);max-height:90dvh;padding:20px;background:var(--paper);color:var(--fg);border:1px solid var(--line);border-radius:6px;scrollbar-gutter:stable}
+.episode-puzzle::backdrop{background:#050907c7}
+.puzzle-head,.puzzle-actions{display:flex;align-items:center;gap:8px}
+.puzzle-head{justify-content:space-between;margin-bottom:12px}
+.puzzle-head h2{margin:0;font:400 26px/1.15 Garamond,Georgia,serif}
+.puzzle-head button,.puzzle-actions button{min-height:44px}
+.puzzle-head button{min-width:44px}
+.puzzle-bank{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:6px;border:1px solid var(--line);background:var(--desk)}
+.puzzle-bank .puzzle-wheel{display:block;position:relative;width:100%;height:66px;min-width:0;overflow:hidden;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;border:1px solid var(--line);border-radius:3px;color:var(--fg);background:linear-gradient(var(--desk),var(--panel) 40% 60%,var(--desk));font:600 18px/24px ui-monospace,Consolas,monospace}
+.puzzle-wheel::before{content:"";position:absolute;inset:calc(50% - 12px) 0 auto;height:24px;border-block:1px solid var(--line);pointer-events:none}
+.puzzle-drum{position:absolute;inset:calc(50% - 36px) 0 auto;pointer-events:none}
+.puzzle-drum span{display:block;height:24px;color:var(--muted)}
+.puzzle-drum span:nth-child(2){color:var(--fg)}
+.puzzle-entry p{font:14px/1.45 system-ui,sans-serif}
+.puzzle-result{min-height:1.45em;margin-bottom:0}
+@media(max-width:590px){.puzzle-bank{grid-template-columns:repeat(5,minmax(0,1fr))}.episode-puzzle{padding:14px}}
+@media(max-width:420px){
+  .reading .reader-bottom:has(.puzzle-open:not([hidden])){gap:5px}
+  .reader-bottom:has(.puzzle-open:not([hidden])) .page-jump{width:42px}
+}
+:root{color-scheme:dark;--bg:#090d0e;--fg:#e1e7e1;--muted:#a3b4ab;--line:#304439;--paper:#101818;--panel:#1a2a23;--desk:#0a1112;--accent:#b5ff82;--amber:#f2bf64;--cyan:#8ddad2;--font:"Cascadia Mono","IBM Plex Mono",Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font);scrollbar-color:var(--line) var(--bg)}[hidden]{display:none!important}
+html{scroll-padding-top:18px}a{color:inherit}button{font:inherit;cursor:pointer}button:disabled{cursor:wait}a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:4px}.skip{position:absolute;clip-path:inset(50%);padding:10px;z-index:9}.skip:focus{clip-path:none;background:var(--paper)}
+.global{margin:auto;min-height:72px;max-width:1180px;padding:12px 30px;display:flex;gap:12px;align-items:center;justify-content:space-between}.mark{display:inline-flex;gap:12px;align-items:center;text-decoration:none;text-transform:uppercase}.mark>span{padding:6px;color:var(--accent);border:1px solid var(--line);font-weight:700}.mark strong{line-height:1.1;font-size:16px}.mark small{display:block;color:var(--muted);margin-top:3px;font-weight:400;font-size:11px}.station,.foot{color:var(--muted);font-size:12px;text-transform:uppercase}.station b{color:var(--cyan)}
+.meter{height:2px;position:sticky;top:0;z-index:3;background:var(--line)}.meter div{height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.cover{position:relative;isolation:isolate;display:grid;align-content:end;min-height:440px;overflow:hidden;border-bottom:1px solid var(--line);background:#131d1a}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2}.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07100ff0 0%,#0810119e 46%,#08101120 100%),linear-gradient(0deg,#050a09e8 0%,transparent 59%);pointer-events:none}
+.cover-inner{width:min(100%,1120px);margin:auto auto 0;padding:43px 32px}.channel{margin:0 0 11px;color:var(--cyan);font-size:13px;text-transform:uppercase}.chip{display:inline-block;background:#111e17;border:1px solid #71b981;padding:5px 9px;color:var(--accent);margin-right:10px}.cover h1{font:700 58px/1.08 var(--font);max-width:17ch;margin:12px 0 10px;overflow-wrap:anywhere}.byline{margin:0 0 22px;color:#c7d8cd;text-transform:uppercase;font-size:13px}
+.command,.outline{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;text-decoration:none;font:700 14px/1.35 var(--font);border:1px solid var(--accent);background:var(--accent);color:#10180c}.command:hover{background:#daffbf}.outline{border-color:var(--line);background:transparent;color:var(--cyan)}.return{margin:0 0 32px max(20px,calc((100% - 700px)/2))}
+.story,.challenge{width:min(100%,790px);margin:auto;padding:30px 32px}.story:focus{outline:none}.record-header{display:flex;justify-content:space-between;gap:13px;border-bottom:1px solid var(--line);font-size:12px;color:var(--cyan);text-transform:uppercase;padding-bottom:12px;margin:0 0 30px}.record-end{border:0;border-top:1px solid var(--line);padding-top:12px;margin:33px 0 0;color:var(--muted)}
+.story>p{margin:0 0 1.1em;font-size:17px;line-height:1.74;overflow-wrap:break-word}.story>p:empty{display:none}.story .scene-break{text-align:center;color:var(--amber);letter-spacing:0;margin:27px 0}.story .artifact-block,.story .message-block{padding-left:14px;border-left:2px solid var(--cyan);color:var(--cyan);white-space:pre-wrap}
+.episode-puzzle.puzzle-inline{width:100%;max-height:none;margin:0;border-radius:0;scrollbar-gutter:auto;padding:17px 20px}.puzzle-entry .puzzle-help{color:var(--muted)}.puzzle-actions button,.foot button{min-height:44px;padding:6px 10px;background:var(--desk);color:var(--cyan);border:1px solid var(--line)}.puzzle-actions button[type=submit]{color:var(--accent);border-color:#5d8e68}.puzzle-result{color:var(--cyan)}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:590px){.global{padding-inline:18px}.cover{min-height:355px}.cover img{object-position:54% center}.cover-inner{padding:30px 20px}.cover h1{font-size:40px}.story,.challenge{padding-inline:20px}.story>p{font-size:16px}.episode-puzzle.puzzle-inline{padding:13px}.unlock-content{align-content:center}}
+@media(max-width:360px){.cover h1{font-size:34px}.station{font-size:10px}.record-header{font-size:11px}.story,.challenge{padding-inline:16px}}
+.cover-blurb{max-width:52ch;color:#e1e7e1;margin:0 0 20px;font-size:14px;text-shadow:0 1px 5px #000}
+.transcript{width:min(100%,790px);margin:auto;padding:23px 32px 42px}
+.transcript .story{width:100%;margin:0;padding:0}
+.transcript .story>p{font-size:calc(17px + var(--text-adjust,0px))}
+.transcript .story>p[style*="text-align:center"]{text-align:center}
+.transcript .story img{display:block;max-width:100%;height:auto;margin:18px auto}
+.transcript .story pre,.transcript .story code{overflow-wrap:anywhere;white-space:pre-wrap}
+.transcript .record-header{align-items:center}
+.transcript .episode-puzzle{margin-top:24px}
+.station,.foot a{text-decoration:none}
+.station:hover,.foot a:hover{text-decoration:underline}
+.text-size{margin:0;border:0;padding:0;display:flex;gap:5px}
+.text-size button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--cyan)}
+.text-size button:disabled,.puzzle-actions button:disabled{cursor:default;opacity:.58}
+.puzzle-entry #puzzle-help{color:var(--muted)}
+.episode-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.episode-nav a,.episode-nav span{display:inline-flex;align-items:center;min-height:44px;padding:7px 11px;color:var(--cyan);font-size:13px}
+.episode-nav a{border:1px solid var(--line);text-decoration:none}
+.episode-nav a:last-child{color:#10180c;background:var(--accent);border-color:var(--accent)}
+.episode-nav a:hover{text-decoration:underline}
+.episode-nav span{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}
+@media(max-width:590px){.transcript{padding-inline:20px}.transcript .story>p{font-size:calc(17px + var(--text-adjust,0px))}.episode-nav a,.episode-nav span{font-size:12px}}
+@media(max-width:360px){.transcript{padding-inline:16px}}
