@@ -1,3 +1,4 @@
+import './season-reader-progress-v1.js';
 import { mountPuzzle } from './episode-dials-v1.js';
 
 const chapter = document.getElementById('chapter');
