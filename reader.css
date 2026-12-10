@@ -17,3 +17,25 @@
 /* Terminal chrome; Mothesto typography remains the reading face. */
 :root{--reading-size:19px}html[data-theme=dark]{color-scheme:dark;--bg:#0b100e;--fg:#d4dacf;--muted:#8eaa98;--line:#2b4436;--panel:#111a15;--accent:#8ecfa3;--paper:#111813;--desk:#070b09}.reader-top,.reader-bottom,#settings,.brand,.label,.begin{font-family:'Cascadia Mono',Consolas,'Courier New',monospace}.reading .reader-top,.reading .reader-bottom{border-color:var(--line);border-style:solid;border-width:0 0 1px}.reading .reader-bottom{border-width:1px 0 0}.reader-top{letter-spacing:.03em}.reading .paper{border:1px solid var(--line);box-shadow:0 5px 22px #0003}.page-text p,#chapter p{margin-bottom:.28em}.page-text strong,#chapter strong{font-weight:700}.page-text em,#chapter em{font-style:italic}.page-text .artifact-block,#chapter .artifact-block,.page-text .message-block,#chapter .message-block{text-indent:0;text-align:left;font-family:'Cascadia Mono',Consolas,'Courier New',monospace;font-size:.8em;line-height:1.35;border-left:2px solid var(--accent);padding-left:.65em;margin:.5em 0;color:var(--accent);white-space:pre-wrap;hyphens:none}.page-text .artifact-block+.artifact-block,#chapter .artifact-block+.artifact-block,.page-text .message-block+.message-block,#chapter .message-block+.message-block{margin-top:-.25em}.page-text .artifact-block strong,#chapter .artifact-block strong{font-weight:700}.cover-blurb{max-width:560px;margin:22px auto 6px;font:18px/1.55 Garamond,Georgia,serif;color:var(--muted);text-wrap:pretty}.intro .begin{font-size:14px;border:1px solid var(--line);padding:12px 20px;border-radius:3px;background:var(--panel)}.intro .byline{font-size:16px}.paper-running{font-size:12px}.paper-number{font-size:13px}@media(max-width:600px){.page-slot{padding:10px 0}.paper-running{top:8px}.paper-number{bottom:8px}.cover-blurb{font-size:18px}.intro{padding:30px 22px}.reading .reader-top{height:42px}.reading .reader-bottom{height:44px}}
 
+.reader-bottom .puzzle-open{min-height:44px;white-space:nowrap;color:var(--accent);padding-inline:8px}
+.reader-bottom .puzzle-open[hidden],.reader-bottom #next[hidden]{display:none}
+.episode-puzzle{box-sizing:border-box;width:min(100% - 28px,560px);max-height:90dvh;padding:20px;background:var(--paper);color:var(--fg);border:1px solid var(--line);border-radius:6px;scrollbar-gutter:stable}
+.episode-puzzle::backdrop{background:#050907c7}
+.puzzle-head,.puzzle-actions{display:flex;align-items:center;gap:8px}
+.puzzle-head{justify-content:space-between;margin-bottom:12px}
+.puzzle-head h2{margin:0;font:400 26px/1.15 Garamond,Georgia,serif}
+.puzzle-head button,.puzzle-actions button{min-height:44px}
+.puzzle-head button{min-width:44px}
+.puzzle-bank{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:6px;border:1px solid var(--line);background:var(--desk)}
+.puzzle-bank .puzzle-wheel{display:block;position:relative;width:100%;height:66px;min-width:0;overflow:hidden;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;border:1px solid var(--line);border-radius:3px;color:var(--fg);background:linear-gradient(var(--desk),var(--panel) 40% 60%,var(--desk));font:600 18px/24px ui-monospace,Consolas,monospace}
+.puzzle-wheel::before{content:"";position:absolute;inset:calc(50% - 12px) 0 auto;height:24px;border-block:1px solid var(--line);pointer-events:none}
+.puzzle-drum{position:absolute;inset:calc(50% - 36px) 0 auto;pointer-events:none}
+.puzzle-drum span{display:block;height:24px;color:var(--muted)}
+.puzzle-drum span:nth-child(2){color:var(--fg)}
+.puzzle-entry p{font:14px/1.45 system-ui,sans-serif}
+.puzzle-result{min-height:1.45em;margin-bottom:0}
+@media(max-width:590px){.puzzle-bank{grid-template-columns:repeat(5,minmax(0,1fr))}.episode-puzzle{padding:14px}}
+@media(max-width:420px){
+  .reading .reader-bottom:has(.puzzle-open:not([hidden])){gap:5px}
+  .reader-bottom:has(.puzzle-open:not([hidden])) .page-jump{width:42px}
+}
