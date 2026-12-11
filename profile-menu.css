@@ -1,0 +1,10 @@
+.profile-menu{position:relative;margin-left:auto;z-index:8;font:14px/1.4 system-ui,sans-serif;color:#e8eeeb}
+.profile-menu summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 10px;list-style:none;cursor:pointer;border:1px solid #4e695d;border-radius:5px;background:#101b17}
+.profile-menu summary::-webkit-details-marker{display:none}
+.profile-menu summary:focus-visible,.profile-menu :is(a,button):focus-visible{outline:2px solid #b5ff82;outline-offset:2px}
+.profile-menu svg{width:19px;height:19px;flex:none}
+.profile-menu .profile-chevron{width:13px;height:13px}
+.profile-menu[open] .profile-chevron{transform:rotate(180deg)}
+.profile-menu ul{position:absolute;right:0;top:100%;min-width:178px;margin:6px 0 0;padding:4px;list-style:none;background:#101b17;border:1px solid #4e695d;border-radius:5px;box-shadow:0 8px 24px #0008}
+.profile-menu :is(a,button){display:flex;align-items:center;width:100%;min-height:44px;padding:8px 10px;color:inherit;background:none;border:0;font:inherit;text-align:left;text-decoration:none}
+.profile-menu :is(a,button):hover{background:#20362c}

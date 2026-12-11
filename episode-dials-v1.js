@@ -171,7 +171,8 @@ export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline
       if (submitted === revision) {
         result.textContent = response.status === 429 ? 'Too many attempts. Try again in a minute.'
           : response.status === 404 ? 'This episode’s puzzle is not available yet.'
-          : data.correct === true ? 'Solution accepted.'
+          : response.status === 401 ? 'Sign in to claim this release, then submit again.'
+          : data.correct === true ? (data.rewardReleased ? 'Solution accepted. Reward released in Deep Space Operator Access.' : 'Solution accepted.')
           : data.correct === false ? 'No match. Try again.'
           : 'Could not check the solution. Try again.';
         if (data.correct === true) onSuccess?.(dialog);

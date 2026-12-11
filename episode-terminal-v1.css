@@ -58,3 +58,6 @@ html{scroll-padding-top:18px}a{color:inherit}button{font:inherit;cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}
 @media(max-width:590px){.transcript{padding-inline:20px}.transcript .story>p{font-size:calc(17px + var(--text-adjust,0px))}.episode-nav a,.episode-nav span{font-size:12px}}
 @media(max-width:360px){.transcript{padding-inline:16px}}
+.puzzle-success{border-color:var(--accent);animation:signal-accepted .8s ease-out}
+@keyframes signal-accepted{0%{box-shadow:0 0 0 0 #b5ff82a0}100%{box-shadow:0 0 0 14px #b5ff8200}}
+@media(prefers-reduced-motion:reduce){.puzzle-success{animation:none}}

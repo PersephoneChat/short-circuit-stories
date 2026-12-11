@@ -1,5 +1,7 @@
 import './season-reader-progress-v1.js';
 import { mountPuzzle } from './episode-dials-v1.js';
+import { getReaderSession } from './account-progress.js';
+import { puzzleService } from './puzzle-service.js';
 
 const chapter = document.getElementById('chapter');
 const meter = document.getElementById('read-meter');
@@ -36,5 +38,18 @@ controls.forEach(control => control.addEventListener('click', () => {
 updateSize();
 size.hidden = false;
 
-// Practice answers are not included in the live site. Reading order stays open.
-mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true });
+const check = puzzleService ? async payload => {
+  const session = await getReaderSession();
+  const headers = { 'Content-Type': 'application/json' };
+  if (session) headers.Authorization = `Bearer ${session.access_token}`;
+  return fetch(new URL('/check', puzzleService), {
+    method: 'POST', headers, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000)
+  });
+} : undefined;
+mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check,
+  onSuccess() {
+    const panel = document.querySelector('.puzzle-inline');
+    panel?.classList.remove('puzzle-success');
+    requestAnimationFrame(() => panel?.classList.add('puzzle-success'));
+  }
+});
