@@ -4,25 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d0e">
-<title>Reader account | Night Shift</title>
-<link rel="stylesheet" href="account.css">
-<script type="module" src="account.js"></script>
+<meta name="referrer" content="no-referrer">
+<title>Operator profile | Night Shift</title>
+<link rel="stylesheet" href="account.css?v=operator1">
+<script type="module" src="account.js?v=operator1"></script>
 </head>
 <body>
 <header><a href="index.html">Night Shift <small>Hollow Weapons</small></a><a href="index.html#episodes">Seasons</a></header>
 <main>
-  <h1>Reader account</h1>
-  <form id="sign-in" hidden>
-    <label for="email">Email address</label>
-    <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
-    <button type="submit">Email a sign-in link</button>
-  </form>
-  <section id="reader-session" hidden aria-label="Signed-in account">
-    <p id="reader-email"></p>
-    <a class="command" href="index.html#episodes">My seasons</a>
-    <button class="secondary" id="sign-out" type="button">Sign out</button>
+  <section id="access" hidden>
+    <h1>Operator access</h1>
+    <form id="sign-in">
+      <label for="identity">Email or Operator handle</label>
+      <input id="identity" name="username" maxlength="254" autocomplete="username" required>
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" name="password" maxlength="72" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <details id="join" open><summary>Join Night Shift</summary>
+      <form id="join-form"><label for="join-email">Email address</label>
+      <input id="join-email" type="email" maxlength="254" autocomplete="email" required>
+      <button type="submit">Send confirmation link</button></form>
+    </details>
+    <details id="recovery"><summary>Forgot your password?</summary>
+      <form id="recovery-form"><label for="recovery-email">Account email</label>
+      <input id="recovery-email" type="email" maxlength="254" autocomplete="email" required>
+      <button type="submit">Send account access link</button></form>
+    </details>
   </section>
-  <p id="account-status" role="status">Checking sign-in availability…</p>
+  <section id="onboarding" hidden>
+    <div class="welcome"><p>DEEP SPACE // OPERATOR INTAKE</p>
+      <h1>Thanks for joining Night Shift</h1><p class="signal">There's no turning back now.</p>
+    </div>
+    <form id="onboarding-form">
+      <label for="new-handle">Create an Operator handle</label>
+      <input id="new-handle" name="username" pattern="[a-zA-Z0-9_]{3,24}" maxlength="24" autocomplete="username" aria-describedby="handle-hint" required>
+      <small id="handle-hint">3 to 24 letters, numbers or underscores.</small>
+      <label for="new-password">Create a password</label>
+      <input id="new-password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required>
+      <button type="submit">Activate profile</button>
+    </form>
+  </section>
+  <section id="operator" hidden>
+    <p class="eyebrow">DEEP SPACE // PERSONNEL</p>
+    <h1>Operator profile</h1>
+    <div class="operator-id">
+      <div class="portrait" aria-hidden="true"><span>NS</span><img id="avatar" alt="" hidden></div>
+      <div><strong id="current-handle"></strong><p id="operator-since"></p></div>
+    </div>
+    <form id="profile-form">
+      <label for="handle">Operator handle</label>
+      <input id="handle" name="username" pattern="[a-zA-Z0-9_]{3,24}" maxlength="24" autocomplete="username" required>
+      <label for="slogan">Slogan or quote</label>
+      <textarea id="slogan" rows="3" maxlength="160"></textarea>
+      <label for="portrait-file">Profile image</label>
+      <input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp">
+      <button type="submit">Save profile</button>
+      <button type="button" id="remove-image" class="secondary" hidden>Remove image</button>
+    </form>
+    <details id="security"><summary>Account settings</summary>
+      <p id="operator-email"></p>
+      <form id="password-form"><label for="change-password">New password</label>
+      <input id="change-password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required>
+      <button type="submit">Update password</button></form>
+    </details>
+    <div class="operator-actions"><a class="command" href="index.html#episodes">Continue reading</a></div>
+  </section>
+  <button class="secondary" id="sign-out" type="button" hidden>Sign out</button>
+  <p id="account-status" role="status">Connecting...</p>
 </main>
 </body>
 </html>

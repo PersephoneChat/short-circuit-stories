@@ -24,7 +24,7 @@ footer{padding:24px 6%;border-top:1px solid #28362f;font-size:13px;color:#b2bfb8
 .home-feature h1{max-width:12ch;margin:0;color:#f2f5ef;font:800 73px/.98 system-ui,sans-serif;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
 .home-feature h1 span{display:block;margin:10px 0 0;color:#f2f5ef;font-size:30px;line-height:1.12;letter-spacing:0}
 .home-feature .feature-description{margin:17px 0;color:#dde4de;font-size:15px}
-main #episodes{max-width:1440px;margin:auto;padding-top:3px}
+main #episodes{max-width:1440px;margin:0;padding-top:3px}
 #episodes>h2{margin:2px 0 19px;font:750 25px/1.2 system-ui,sans-serif}
 .season-stack{display:grid;gap:24px}
 .season-row{display:grid;grid-template-columns:minmax(190px,360px) minmax(0,1fr);gap:25px;align-items:center;padding:18px 0;border-top:1px solid #28362f}
@@ -53,6 +53,9 @@ main #archives .archives{grid-template-columns:repeat(3,minmax(0,1fr))}
 .access-items a{display:flex;align-items:center;min-height:44px;color:#b9ecdc;overflow-wrap:anywhere}
 .access-items p{margin:5px 0;font-size:14px}
 .access-items button{min-height:44px;border:0;background:transparent;color:#b9ecdc;text-align:left;text-decoration:underline;padding:4px 0}
+.site-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.site-footer .franchise-emblem{margin-right:0}
+.site-footer .footer-publisher{display:block;width:88px;height:auto;margin-left:auto}
 @media(max-width:700px){
   .hero.home-feature{min-height:0;padding:74px 0 20px;align-content:start;background:#0a0d0d}
   .home-feature .feature-art{position:relative;inset:auto;height:auto;object-fit:contain;object-position:center;z-index:0}
