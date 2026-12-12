@@ -43,7 +43,7 @@ main #episodes{max-width:1440px;margin:0;padding-top:3px}
 @media(max-width:700px){.hero.home-feature{min-height:385px;padding:96px 6% 32px}.home-feature h1{font-size:52px}.home-feature h1 span{font-size:25px}.home-feature .feature-art{object-position:57% center}.season-row{gap:15px}}
 @media(max-width:520px){.hero.home-feature{min-height:355px}.home-feature h1{font-size:44px}.home-feature h1 span{font-size:23px}.publisher-image{width:144px}#home-header{padding-inline:5%;gap:8px}#home-header nav{gap:10px}#home-header nav a{font-size:12px}.season-row{grid-template-columns:minmax(0,1fr);gap:15px}.season-row h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.season-shot{min-height:176px}
+.season-shot{width:100%;min-width:0;min-height:176px}
 .season-shot img{position:absolute;inset:0}
 .season-shot figcaption{position:absolute;inset:auto 0 0;padding:38px 16px 12px;background:linear-gradient(transparent,#060b0bec 33%,#060b0b);color:#fff;overflow-wrap:anywhere}
 .season-shot figcaption strong{display:block;font-size:17px;line-height:1.25;margin-top:3px}
