@@ -53,6 +53,15 @@ main #archives .archives{grid-template-columns:repeat(3,minmax(0,1fr))}
 .access-items a{display:flex;align-items:center;min-height:44px;color:#b9ecdc;overflow-wrap:anywhere}
 .access-items p{margin:5px 0;font-size:14px}
 .access-items button{min-height:44px;border:0;background:transparent;color:#b9ecdc;text-align:left;text-decoration:underline;padding:4px 0}
+.pilot-episodes h3{margin:12px 0 8px;font:700 18px/1.25 system-ui,sans-serif}
+.pilot-episodes ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(175px,230px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0;padding:5px 5px 12px}
+.pilot-episodes li{min-width:0;scroll-snap-align:start}
+.pilot-episodes a{position:relative;isolation:isolate;display:grid;align-items:end;aspect-ratio:16/9;min-height:108px;overflow:hidden;border:1px solid #466557;border-radius:5px;text-decoration:none;background:#15201c}
+.pilot-episodes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.pilot-episodes a>span{padding:16px 10px 8px;background:linear-gradient(transparent,#080e0cf0 35%,#080e0c);color:#f2f8f2}
+.pilot-episodes strong,.pilot-episodes small{display:block;overflow-wrap:anywhere;line-height:1.2}
+.pilot-episodes small{margin-bottom:4px;color:#b4e4c2}
+.pilot-episodes strong{font-size:14px}
 .site-footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
 .site-footer .franchise-emblem{margin-right:0}
 .site-footer .footer-publisher{display:block;width:176px;height:auto;justify-self:end}

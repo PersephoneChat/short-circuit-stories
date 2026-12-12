@@ -2,7 +2,7 @@ import './season-reader-progress-v1.js';
 import { mountPuzzle } from './episode-dials-v1.js?v=origins-pilot-1';
 import { getReaderSession } from './account-progress.js';
 import { puzzleService } from './puzzle-service.js';
-import { loadPilot } from './origins-pilot.js';
+import { getPilotProgress, loadPilot, pilotPath } from './origins-pilot.js?v=sequence1';
 
 const chapter = document.getElementById('chapter');
 const meter = document.getElementById('read-meter');
@@ -47,11 +47,45 @@ const check = puzzleService ? async payload => {
     method: 'POST', headers, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000)
   });
 } : undefined;
-const pilot = await loadPilot().catch(() => null);
-mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check: pilot?.check ?? check, brief: pilot,
-  onSuccess() {
-    const panel = document.querySelector('.puzzle-inline');
-    panel?.classList.remove('puzzle-success');
-    requestAnimationFrame(() => panel?.classList.add('puzzle-success'));
+const episode = /\/(episode-(\d+))\.html$/.exec(location.pathname);
+const number = Number(episode?.[2]);
+const progress = number >= 1 && number <= 4
+  ? await getReaderSession().then(getPilotProgress).catch(() => null) : null;
+if (progress && number > progress.nextEpisode) {
+  const transcript = document.querySelector('.transcript');
+  const gate = document.createElement('section');
+  gate.className = 'transcript';
+  const title = document.createElement('h2');
+  title.textContent = 'Episode locked';
+  const explanation = document.createElement('p');
+  explanation.textContent = `Solve Episode ${progress.nextEpisode} to continue.`;
+  const resume = document.createElement('a');
+  resume.className = 'command';
+  resume.href = pilotPath(progress.nextEpisode);
+  resume.textContent = `Continue Episode ${progress.nextEpisode}`;
+  gate.append(title, explanation, resume);
+  transcript.hidden = true;
+  transcript.before(gate);
+  document.querySelector('.skip').hidden = true;
+} else {
+  const pilot = progress ? await loadPilot(episode[1]).catch(() => null) : null;
+  const next = number > 0 ? [...document.querySelectorAll('.episode-nav a')].find(a => a.getAttribute('href') === pilotPath(number + 1)) : null;
+  const locked = Boolean(progress && number <= 3 && number === progress.nextEpisode && next);
+  const gateNote = document.createElement('span');
+  if (locked) {
+    next.hidden = true;
+    gateNote.textContent = 'Solve this puzzle to continue.';
+    next.before(gateNote);
   }
-});
+  mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check: pilot?.check ?? check, brief: pilot,
+    onSuccess() {
+      if (locked) {
+        next.hidden = false;
+        gateNote.remove();
+      }
+      const panel = document.querySelector('.puzzle-inline');
+      panel?.classList.remove('puzzle-success');
+      requestAnimationFrame(() => panel?.classList.add('puzzle-success'));
+    }
+  });
+}
