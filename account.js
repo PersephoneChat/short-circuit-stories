@@ -1,6 +1,7 @@
 import { getClient } from './auth-client.js';
 import { authConfig } from './auth-config.js';
 import { handlePattern, readProfile, portraitURL, avatarBucket, avatarPath, operatorSince } from './operator-profile.js';
+import { showOperatorActivity } from './profile-activity.js';
 
 const byId = id => document.getElementById(id);
 const status = byId('account-status');
@@ -19,7 +20,7 @@ async function show(session) {
   const version = ++viewVersion;
   user = session?.user;
   profile = null;
-  if (!user) { screen('access'); return; }
+  if (!user) { showOperatorActivity(null); screen('access'); return; }
   const owner = user;
   const record = await readProfile(client, owner.id);
   if (version !== viewVersion) return;
@@ -34,6 +35,7 @@ async function show(session) {
   byId('avatar').hidden = true;
   byId('avatar').removeAttribute('src');
   screen('operator');
+  showOperatorActivity(owner.id);
   if (profile.has_avatar) {
     const url = await portraitURL(client, owner.id);
     if (url && version === viewVersion) { byId('avatar').src = url; byId('avatar').hidden = false; }

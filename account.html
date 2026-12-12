@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090d0e">
 <meta name="referrer" content="no-referrer">
 <title>Operator profile | Night Shift</title>
-<link rel="stylesheet" href="account.css?v=operator1">
-<script type="module" src="account.js?v=operator1"></script>
+<link rel="stylesheet" href="account.css?v=activity1">
+<script type="module" src="account.js?v=activity1"></script>
 </head>
 <body>
 <header><a href="index.html">Night Shift <small>Hollow Weapons</small></a><a href="index.html#episodes">Seasons</a></header>
@@ -52,6 +52,16 @@
       <div class="portrait" aria-hidden="true"><span>NS</span><img id="avatar" alt="" hidden></div>
       <div><strong id="current-handle"></strong><p id="operator-since"></p></div>
     </div>
+    <section id="operator-activity" aria-labelledby="activity-title">
+      <h2 id="activity-title">Last puzzle completed</h2>
+      <p id="last-puzzle">Checking puzzle history...</p>
+      <div class="inbox-heading">
+        <h2>Notifications <span id="notification-count" hidden></span></h2>
+        <button type="button" id="notifications-read" class="secondary" hidden>Mark all as read</button>
+      </div>
+      <p id="notifications-status" role="status" class="muted">Checking notifications...</p>
+      <ul id="notifications-list" class="operator-notifications" hidden></ul>
+    </section>
     <form id="profile-form">
       <label for="handle">Operator handle</label>
       <input id="handle" name="username" pattern="[a-zA-Z0-9_]{3,24}" maxlength="24" autocomplete="username" required>

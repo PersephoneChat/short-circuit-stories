@@ -17,7 +17,7 @@ let refreshNumber = 0;
 function renderSeason(state) {
   const current = nextEntry(state, seasonOne);
   const number = String(current.episode).padStart(2, '0');
-  entry.href = seasonOne.episodePath(current.episode) + (current.state === 'resume' ? '#chapter' : '');
+  entry.href = seasonOne.episodePath(current.episode);
   entry.querySelector('span').textContent = current.state === 'resume' ? 'Continue episode ' + current.episode
     : current.state === 'complete' ? 'Replay season 1' : 'Begin season 1';
   media.src = 'episode-' + number + '.png';

@@ -2,7 +2,7 @@
 [hidden]{display:none!important}a{color:inherit}button{font:inherit;cursor:pointer;border-radius:4px}
 button:focus-visible,a:focus-visible{outline:2px solid #a3dbad;outline-offset:4px}
 .logo{padding:5px;border:1px solid;text-align:center;text-decoration:none;font:700 10px/1.2 Consolas,monospace}
-.logo:has(.publisher-image:not([hidden])){border:0;padding:0}.publisher-image{display:block;width:100px;height:auto}
+.logo:has(.publisher-image:not([hidden])){border:0;padding:0}.publisher-image{display:block;width:200px;height:auto}
 header{display:flex;justify-content:space-between;gap:20px}nav{display:flex;flex-wrap:wrap}nav a{text-decoration:none}
 main section:not(.hero){padding:25px 6%}
 .hero{position:relative}
@@ -41,7 +41,7 @@ main #episodes{max-width:1440px;margin:0;padding-top:3px}
 .season-entry{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;padding:9px 14px;color:#0a120f;background:#d0f3d5;border-radius:4px;text-decoration:none;font-weight:750}
 .season-entry:hover{background:#e1ffe5}.season-entry b{font:inherit;flex:none}
 @media(max-width:700px){.hero.home-feature{min-height:385px;padding:96px 6% 32px}.home-feature h1{font-size:52px}.home-feature h1 span{font-size:25px}.home-feature .feature-art{object-position:57% center}.season-row{gap:15px}}
-@media(max-width:520px){.hero.home-feature{min-height:355px}.home-feature h1{font-size:44px}.home-feature h1 span{font-size:23px}.publisher-image{width:72px}#home-header{padding-inline:5%;gap:8px}#home-header nav{gap:10px}#home-header nav a{font-size:12px}.season-row{grid-template-columns:minmax(0,1fr);gap:15px}.season-row h3{font-size:24px}}
+@media(max-width:520px){.hero.home-feature{min-height:355px}.home-feature h1{font-size:44px}.home-feature h1 span{font-size:23px}.publisher-image{width:144px}#home-header{padding-inline:5%;gap:8px}#home-header nav{gap:10px}#home-header nav a{font-size:12px}.season-row{grid-template-columns:minmax(0,1fr);gap:15px}.season-row h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .season-shot{min-height:176px}
 .season-shot img{position:absolute;inset:0}
@@ -53,11 +53,13 @@ main #archives .archives{grid-template-columns:repeat(3,minmax(0,1fr))}
 .access-items a{display:flex;align-items:center;min-height:44px;color:#b9ecdc;overflow-wrap:anywhere}
 .access-items p{margin:5px 0;font-size:14px}
 .access-items button{min-height:44px;border:0;background:transparent;color:#b9ecdc;text-align:left;text-decoration:underline;padding:4px 0}
-.site-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.site-footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
 .site-footer .franchise-emblem{margin-right:0}
-.site-footer .footer-publisher{display:block;width:88px;height:auto;margin-left:auto}
+.site-footer .footer-publisher{display:block;width:176px;height:auto;justify-self:end}
+@media(max-width:520px){.site-footer{grid-template-columns:auto 1fr}.site-footer>span{grid-column:1/-1;grid-row:2}}
+@media(max-width:360px){#home-header .profile-menu summary span{max-width:90px}}
 @media(max-width:700px){
-  .hero.home-feature{min-height:0;padding:74px 0 20px;align-content:start;background:#0a0d0d}
+  .hero.home-feature{min-height:0;padding:102px 0 20px;align-content:start;background:#0a0d0d}
   .home-feature .feature-art{position:relative;inset:auto;height:auto;object-fit:contain;object-position:center;z-index:0}
   .home-feature::after{content:none}
   .home-feature .feature-copy{padding:14px 6% 0}
