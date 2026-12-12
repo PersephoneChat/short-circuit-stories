@@ -59,5 +59,10 @@ html{scroll-padding-top:18px}a{color:inherit}button{font:inherit;cursor:pointer}
 @media(max-width:590px){.transcript{padding-inline:20px}.transcript .story>p{font-size:calc(17px + var(--text-adjust,0px))}.episode-nav a,.episode-nav span{font-size:12px}}
 @media(max-width:360px){.transcript{padding-inline:16px}}
 .puzzle-success{border-color:var(--accent);animation:signal-accepted .8s ease-out}
+.pilot-brief{border-left:2px solid var(--cyan);margin:0 0 16px;padding:4px 12px;color:var(--fg)}
+.pilot-brief strong{font-size:12px;color:var(--cyan)}
+.pilot-brief p{margin:7px 0;font-size:14px;line-height:1.45}
+.pilot-brief a,.pilot-brief summary{color:var(--accent);min-height:44px;cursor:pointer;padding-block:9px}
+.pilot-brief a{display:inline-flex;align-items:center}
 @keyframes signal-accepted{0%{box-shadow:0 0 0 0 #b5ff82a0}100%{box-shadow:0 0 0 14px #b5ff8200}}
 @media(prefers-reduced-motion:reduce){.puzzle-success{animation:none}}

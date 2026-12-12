@@ -3,7 +3,7 @@ const size = 24;
 const wrap = (n) => (n % symbols.length + symbols.length) % symbols.length;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline = false } = {}) {
+export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline = false, brief } = {}) {
   const match = /\/(episode-\d{2,})\.html$/.exec(location.pathname);
   if (!match) return () => {};
   const episode = match[1];
@@ -28,6 +28,32 @@ export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline
       <div class="puzzle-actions"><button type="submit">Check solution</button><button type="reset">Clear</button></div>
       <p class="puzzle-result" role="status"></p>
     </form>`;
+  if (brief) {
+    dialog.querySelector('#puzzle-title').textContent = brief.name;
+    const clues = document.createElement('div');
+    clues.className = 'pilot-brief';
+    const marker = document.createElement('strong');
+    marker.textContent = 'PRIVATE OPERATOR PLAYTEST';
+    const clue = document.createElement('p');
+    clue.textContent = brief.clue;
+    clues.append(marker, clue);
+    if (brief.compass) {
+      const compass = document.createElement('a');
+      compass.href = 'goldwing-decoder.html';
+      compass.target = '_blank';
+      compass.rel = 'noopener noreferrer';
+      compass.textContent = 'Open Goldwing Compass (new tab)';
+      clues.append(compass);
+    }
+    const hint = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Show hint';
+    const detail = document.createElement('p');
+    detail.textContent = brief.hint;
+    hint.append(summary, detail);
+    clues.append(hint);
+    dialog.querySelector('.puzzle-entry').before(clues);
+  }
   document.body.append(dialog);
   trigger.onclick = () => dialog.showModal();
   const form = dialog.querySelector('.puzzle-entry');

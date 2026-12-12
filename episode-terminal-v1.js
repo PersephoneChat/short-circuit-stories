@@ -1,7 +1,8 @@
 import './season-reader-progress-v1.js';
-import { mountPuzzle } from './episode-dials-v1.js';
+import { mountPuzzle } from './episode-dials-v1.js?v=origins-pilot-1';
 import { getReaderSession } from './account-progress.js';
 import { puzzleService } from './puzzle-service.js';
+import { loadPilot } from './origins-pilot.js';
 
 const chapter = document.getElementById('chapter');
 const meter = document.getElementById('read-meter');
@@ -46,7 +47,8 @@ const check = puzzleService ? async payload => {
     method: 'POST', headers, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000)
   });
 } : undefined;
-mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check,
+const pilot = await loadPilot().catch(() => null);
+mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check: pilot?.check ?? check, brief: pilot,
   onSuccess() {
     const panel = document.querySelector('.puzzle-inline');
     panel?.classList.remove('puzzle-success');
