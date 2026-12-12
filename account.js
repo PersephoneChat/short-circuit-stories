@@ -1,7 +1,7 @@
 import { getClient } from './auth-client.js';
 import { authConfig } from './auth-config.js';
 import { handlePattern, readProfile, portraitURL, avatarBucket, avatarPath, operatorSince } from './operator-profile.js';
-import { showOperatorActivity } from './profile-activity.js';
+import { showOperatorActivity } from './profile-activity.js?v=origins-locks-2';
 
 const byId = id => document.getElementById(id);
 const status = byId('account-status');

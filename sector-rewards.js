@@ -1,18 +1,45 @@
 import { getReaderSession } from './account-progress.js';
 import { puzzleService } from './puzzle-service.js';
+import { readPilotArchive } from './origins-pilot.js?v=origins-locks-2';
+import { evidenceViewer } from './origins-evidence.js';
 
 const groups = [...document.querySelectorAll('[data-reward-category]')];
 const original = groups.map(group => [...group.children]);
 let revision = 0;
 const headers = session => ({ Authorization: `Bearer ${session.access_token}` });
+for (const group of groups) group.closest('details').id = group.dataset.rewardCategory;
+function openLinkedCategory() {
+  const selected = groups.find(group => `#${group.dataset.rewardCategory}` === location.hash);
+  if (selected) {
+    const category = selected.closest('details');
+    category.open = true;
+    category.scrollIntoView({ block: 'nearest' });
+  }
+}
+addEventListener('hashchange', openLinkedCategory);
 
 async function refresh() {
   const request = ++revision;
   groups.forEach((group, index) => group.replaceChildren(...original[index]));
-  if (!puzzleService) return;
   try {
     const session = await getReaderSession();
     if (!session || request !== revision) return;
+    const playtest = await readPilotArchive(null, session).catch(() => null);
+    if (request !== revision || (await getReaderSession())?.user.id !== session.user.id) return;
+    if (playtest) {
+      const toolkit = groups.find(group => group.dataset.rewardCategory === 'operator-toolkit');
+      const compass = toolkit?.querySelector('a[href="goldwing-decoder.html"]');
+      if (compass) compass.hidden = !playtest.rewards.some(item => item.id === 'goldwing-compass');
+      for (const reward of playtest.rewards) {
+        if (reward.id === 'goldwing-compass') continue;
+        const group = groups.find(element => element.dataset.rewardCategory === reward.category);
+        if (!group) continue;
+        group.querySelector('.muted')?.remove();
+        group.append(evidenceViewer(reward.id, reward.title));
+      }
+      return;
+    }
+    if (!puzzleService) return;
     const response = await fetch(new URL('/operator-rewards', puzzleService), { headers: headers(session), signal: AbortSignal.timeout(8000) });
     if (!response.ok) return;
     const { rewards } = await response.json();
@@ -53,6 +80,8 @@ async function refresh() {
 }
 
 addEventListener('pageshow', refresh);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
 addEventListener('reader-session-changed', refresh);
 addEventListener('storage', event => { if (event.key === 'nshw-reader-session-v1') refresh(); });
 refresh();
+openLinkedCategory();

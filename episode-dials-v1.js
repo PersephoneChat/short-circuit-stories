@@ -1,3 +1,5 @@
+import { evidenceViewer } from './origins-evidence.js';
+
 const symbols = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_';
 const size = 24;
 const wrap = (n) => (n % symbols.length + symbols.length) % symbols.length;
@@ -36,6 +38,7 @@ export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline
     marker.textContent = 'PRIVATE OPERATOR PLAYTEST';
     const clue = document.createElement('p');
     clue.textContent = brief.clue;
+    clue.style.whiteSpace = 'pre-wrap';
     clues.append(marker, clue);
     if (brief.compass) {
       const compass = document.createElement('a');
@@ -45,13 +48,17 @@ export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline
       compass.textContent = 'Open Goldwing Compass (new tab)';
       clues.append(compass);
     }
-    const hint = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.textContent = 'Show hint';
-    const detail = document.createElement('p');
-    detail.textContent = brief.hint;
-    hint.append(summary, detail);
-    clues.append(hint);
+    if (brief.evidence) clues.append(evidenceViewer(brief.evidence.id, brief.evidence.title));
+    for (const [i, text] of [brief.hint, brief.hint2].entries()) {
+      if (!text) continue;
+      const hint = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = `Hint ${i + 1}`;
+      const detail = document.createElement('p');
+      detail.textContent = text;
+      hint.append(summary, detail);
+      clues.append(hint);
+    }
     dialog.querySelector('.puzzle-entry').before(clues);
   }
   document.body.append(dialog);
@@ -198,7 +205,8 @@ export function mountPuzzle(nextButton, endpoint, { check, onSuccess, openInline
         result.textContent = response.status === 429 ? 'Too many attempts. Try again in a minute.'
           : response.status === 404 ? 'This episode’s puzzle is not available yet.'
           : response.status === 401 ? 'Sign in to claim this release, then submit again.'
-          : data.correct === true ? (data.rewardReleased ? 'Solution accepted. Reward released in Deep Space Operator Access.' : 'Solution accepted.')
+          : data.correct === true ? (data.rewardReleased ? 'Solution accepted. New records in Deep Space Operator Access.'
+            : data.nextEpisode === 24 ? 'Solution accepted. Origins complete.' : 'Solution accepted.')
           : data.correct === false ? 'No match. Try again.'
           : 'Could not check the solution. Try again.';
         if (data.correct === true) onSuccess?.(dialog);

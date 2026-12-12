@@ -1,8 +1,8 @@
 import './season-reader-progress-v1.js';
-import { mountPuzzle } from './episode-dials-v1.js?v=origins-pilot-1';
+import { mountPuzzle } from './episode-dials-v1.js?v=origins-locks-2';
 import { getReaderSession } from './account-progress.js';
 import { puzzleService } from './puzzle-service.js';
-import { getPilotProgress, loadPilot, pilotPath } from './origins-pilot.js?v=sequence1';
+import { getPilotProgress, loadPilot, pilotPath, originsCount } from './origins-pilot.js?v=origins-locks-2';
 
 const chapter = document.getElementById('chapter');
 const meter = document.getElementById('read-meter');
@@ -49,7 +49,7 @@ const check = puzzleService ? async payload => {
 } : undefined;
 const episode = /\/(episode-(\d+))\.html$/.exec(location.pathname);
 const number = Number(episode?.[2]);
-const progress = number >= 1 && number <= 4
+const progress = number >= 1 && number <= originsCount
   ? await getReaderSession().then(getPilotProgress).catch(() => null) : null;
 if (progress && number > progress.nextEpisode) {
   const transcript = document.querySelector('.transcript');
@@ -70,14 +70,14 @@ if (progress && number > progress.nextEpisode) {
 } else {
   const pilot = progress ? await loadPilot(episode[1]).catch(() => null) : null;
   const next = number > 0 ? [...document.querySelectorAll('.episode-nav a')].find(a => a.getAttribute('href') === pilotPath(number + 1)) : null;
-  const locked = Boolean(progress && number <= 3 && number === progress.nextEpisode && next);
+  const locked = Boolean(progress && number === progress.nextEpisode && next);
   const gateNote = document.createElement('span');
   if (locked) {
     next.hidden = true;
     gateNote.textContent = 'Solve this puzzle to continue.';
     next.before(gateNote);
   }
-  mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check: pilot?.check ?? check, brief: pilot,
+  mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check: pilot?.check ?? (progress ? undefined : check), brief: pilot,
     onSuccess() {
       if (locked) {
         next.hidden = false;

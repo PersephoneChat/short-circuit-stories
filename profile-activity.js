@@ -1,7 +1,7 @@
 import { getReaderSession } from './account-progress.js';
 
 const url = 'https://puzzles.hollowweapons.com/activity';
-const localLink = /^(episode-\d{2,6}\.html|index\.html#(?:archives|episodes))$/;
+const localLink = /^(episode-\d{2,6}\.html|index\.html#(?:archives|episodes|background-checks|classified-documents|operator-toolkit))$/;
 const byId = id => document.getElementById(id);
 const latest = byId('last-puzzle');
 const inbox = byId('notifications-list');

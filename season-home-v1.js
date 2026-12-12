@@ -1,7 +1,7 @@
 import { seasonOne, loadProgress, nextEntry } from './season-progress-v1.js';
 import { getReaderSession, readAccountProgress } from './account-progress.js';
 import { syncReaderProgress } from './progress-sync.js';
-import { getPilotProgress } from './origins-pilot.js?v=sequence1';
+import { getPilotProgress } from './origins-pilot.js?v=origins-locks-2';
 
 const row = document.querySelector('[data-season="origins"]');
 const options = document.getElementById('season-one-titles');
@@ -18,7 +18,8 @@ const rail = unlocked?.querySelector('ul');
 let refreshNumber = 0;
 
 function renderSeason(state, pilot) {
-  const current = pilot ? { episode: pilot.nextEpisode, state: pilot.completed.length ? 'resume' : 'begin' } : nextEntry(state, seasonOne);
+  const current = pilot ? (pilot.nextEpisode > seasonOne.count ? { episode: 1, state: 'complete' }
+    : { episode: pilot.nextEpisode, state: pilot.completed.length ? 'resume' : 'begin' }) : nextEntry(state, seasonOne);
   const number = String(current.episode).padStart(2, '0');
   entry.href = seasonOne.episodePath(current.episode);
   entry.querySelector('span').textContent = current.state === 'resume' ? 'Continue episode ' + current.episode
@@ -28,7 +29,7 @@ function renderSeason(state, pilot) {
   summary.textContent = summaries[current.episode - 1];
   episodeLabel.textContent = current.state === 'complete' ? 'Season complete' : 'Episode ' + number;
   const total = pilot?.completed.length ?? state.completed.length;
-  progress.max = pilot ? 3 : seasonOne.count;
+  progress.max = seasonOne.count;
   progress.setAttribute('aria-label', pilot ? 'Pilot puzzles completed' : 'Season 1 episodes completed');
   progress.value = total;
   progress.hidden = total === 0;
@@ -40,7 +41,8 @@ function renderCarousel(pilot) {
   unlocked.hidden = !pilot;
   rail.replaceChildren();
   if (!pilot) return;
-  const items = [{ number: pilot.nextEpisode, state: 'Up next' }, ...pilot.completed.filter(n => n < pilot.nextEpisode).map(number => ({ number, state: 'Solved' }))];
+  const items = pilot.completed.filter(n => n < pilot.nextEpisode).reverse().map(number => ({ number, state: 'Solved' }));
+  if (pilot.nextEpisode <= seasonOne.count) items.unshift({ number: pilot.nextEpisode, state: 'Up next' });
   for (const { number, state } of items) {
     const item = document.createElement('li');
     const link = document.createElement('a');
