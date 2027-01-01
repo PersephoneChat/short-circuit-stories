@@ -4,7 +4,7 @@ export function normalizeAnswer(value) {
   return value.trim().replace(/[_\s]+/g, '_').toUpperCase();
 }
 
-export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuccess }) {
+export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuccess, mountArtifact }) {
   const panel = document.createElement('section');
   panel.className = 'episode-puzzle puzzle-inline answer-terminal';
   panel.setAttribute('aria-labelledby', 'answer-terminal-title');
@@ -42,6 +42,7 @@ export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuc
     head.append(compass);
   }
   if (brief?.evidence) head.append(evidenceViewer(brief.evidence.id, brief.evidence.title));
+  const artifactReady = mountArtifact?.(head);
 
   function print(value, kind = 'reply') {
     const row = document.createElement('p');
@@ -59,6 +60,10 @@ export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuc
     if (!check || pending || accepted) return;
     const guess = input.value.trim();
     if (!guess) return;
+    if (artifactReady && !artifactReady()) {
+      print('Join the report fragments first.');
+      return;
+    }
     const answer = normalizeAnswer(guess);
     if (!/^[a-z0-9]+(?:[ _]+[a-z0-9]+)*$/i.test(guess) || answer.length > slots) {
       print(`Use letters, numbers and spaces. Maximum ${slots} characters.`);

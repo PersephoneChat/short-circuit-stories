@@ -54,6 +54,48 @@ html{scroll-padding-top:18px}a{color:inherit}button{font:inherit;cursor:pointer}
 .answer-terminal-head h2{margin:0;color:#b5ff82;font:700 17px/1.3 var(--font);overflow-wrap:anywhere}
 .answer-terminal-head p{margin:8px 0 0;color:#c3d8c6;white-space:pre-wrap;overflow-wrap:anywhere}
 .answer-terminal-head a{display:inline-flex;align-items:center;min-height:44px;color:var(--cyan)}
+.incident-report{--report-seam:12rem;--stencil-height:1.25rem;position:relative;isolation:isolate;height:27.35rem;margin:12px 0 6px;overflow:hidden;border:1px solid #304439;background:repeating-linear-gradient(0deg,#101718 0 19px,#1a2624 20px)}
+.report-sheet{position:absolute;left:5%;width:80%;color:#291f17;text-align:left;font:12px/1.35 var(--font);padding:10px 12px}
+.report-sheet::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(0deg,#ffffff00 0 3px,#4334180b 4px),linear-gradient(117deg,#e9d9b2,#c4af86)}
+.report-upper{top:.75rem;height:var(--report-seam)}
+.report-upper::before{clip-path:polygon(0 0,100% 0,100% 100%,88% 98%,75% 100%,63% 98%,50% 100%,39% 98%,23% 100%,10% 98%,0 100%)}
+.report-lower{top:calc(var(--report-seam) + .75rem);left:calc(5% + var(--piece-x,0px));transform:translateY(var(--piece-y,64px));height:10rem;padding-top:1.35rem;cursor:grab;touch-action:none;user-select:none}
+.report-lower::before{clip-path:polygon(0 0,10% 2%,23% 0,39% 2%,50% 0,63% 2%,75% 0,88% 2%,100% 0,100% 100%,0 100%)}
+.report-lower:active{cursor:grabbing}
+.report-lower[aria-disabled=true]{cursor:default}
+.report-lower:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
+.report-banner{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px;align-items:center;border-bottom:2px solid #6f2927;padding-bottom:5px}
+.report-banner svg{width:28px;fill:none;stroke:#8b2423;stroke-width:3;stroke-linecap:square}
+.report-banner div{min-width:0}.report-banner b,.report-banner div span{display:block}
+.report-banner div span,.report-stamp,.report-fields dt,.report-classification,.report-footer{font-size:9px}
+.report-stamp{color:#8b2423;border:1px solid currentColor;padding:1px 3px;font-weight:700}
+.report-title{margin:6px 0;font-weight:700;display:flex;flex-wrap:wrap;gap:2px 8px}
+.report-title span{margin-left:auto;white-space:nowrap}
+.report-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 7px;margin:0}
+.report-fields dt{color:#553e31}.report-fields dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.report-classification{position:absolute;bottom:13px;margin:0;left:12px;color:#6f2927;font-weight:700}
+.report-register{position:absolute;right:9%;width:7px;height:8px;background:#9a2727}
+.report-upper .report-register{bottom:3px}.report-lower .report-register{top:3px}
+.report-stencil{position:absolute;left:12px;width:min(76%,14.8rem);height:calc(var(--stencil-height) / 2);overflow:hidden;color:#52201c}
+.report-stencil svg{position:absolute;left:0;width:100%;height:var(--stencil-height);fill:currentColor}
+.report-stencil.upper{bottom:0}.report-stencil.upper svg{top:0}
+.report-stencil.lower{top:0}.report-stencil.lower svg{bottom:0}
+.report-lower p{margin:0 0 6px;line-height:1.32}
+.report-footer{display:flex;justify-content:space-between;gap:4px;border-top:1px solid #8f705d;padding-top:4px}
+.report-bars{min-width:38px;background:repeating-linear-gradient(90deg,#33281f 0 1px,transparent 1px 3px,#33281f 3px 5px,transparent 5px 7px)}
+.report-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.report-joined .report-stencil{color:#8b2423;animation:report-restore .38s ease-out}
+@keyframes report-restore{from{background:#fff1b9}to{background:transparent}}
+@media(max-width:530px){
+  .incident-report{--report-seam:13rem;height:31rem}
+  .report-sheet{font-size:11px;padding-inline:8px}
+  .report-banner{grid-template-columns:23px minmax(0,1fr)}.report-banner svg{width:21px}
+  .report-stamp{grid-column:2;justify-self:start}
+  .report-lower{height:12.5rem}
+  .report-classification,.report-stencil{left:8px}
+  .report-title span{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.report-joined .report-stencil{animation:none}}
 .answer-log{max-height:12rem;overflow-y:auto;overscroll-behavior:contain;margin:4px 0;padding:0 2px;scrollbar-color:#42664d #060907}
 .answer-log:empty{min-height:1.25rem}
 .answer-log:focus-visible{outline:1px solid var(--cyan);outline-offset:-1px}
