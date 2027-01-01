@@ -1,5 +1,5 @@
 import './season-reader-progress-v1.js';
-import { mountPuzzle } from './episode-dials-v1.js?v=origins-locks-2';
+import { mountAnswerTerminal } from './episode-answer-terminal.js?v=dos-prompt-1';
 import { getReaderSession } from './account-progress.js';
 import { puzzleService } from './puzzle-service.js';
 import { getPilotProgress, loadPilot, pilotPath, originsCount } from './origins-pilot.js?v=origins-locks-2';
@@ -49,6 +49,7 @@ const check = puzzleService ? async payload => {
 } : undefined;
 const episode = /\/(episode-(\d+))\.html$/.exec(location.pathname);
 const number = Number(episode?.[2]);
+const originsAnswerSlots = 20;
 const progress = number >= 1 && number <= originsCount
   ? await getReaderSession().then(getPilotProgress).catch(() => null) : null;
 if (progress && number > progress.nextEpisode) {
@@ -77,15 +78,14 @@ if (progress && number > progress.nextEpisode) {
     gateNote.textContent = 'Solve this puzzle to continue.';
     next.before(gateNote);
   }
-  mountPuzzle(document.getElementById('wheel-mount'), '', { openInline: true, check: pilot?.check ?? (progress ? undefined : check), brief: pilot,
-    onSuccess() {
+  mountAnswerTerminal(document.getElementById('wheel-mount'), { episode: episode?.[1], slots: originsAnswerSlots, check: pilot?.check ?? (progress ? undefined : check), brief: pilot,
+    onSuccess(panel) {
       if (locked) {
         next.hidden = false;
         gateNote.remove();
       }
-      const panel = document.querySelector('.puzzle-inline');
-      panel?.classList.remove('puzzle-success');
-      requestAnimationFrame(() => panel?.classList.add('puzzle-success'));
+      panel.classList.remove('puzzle-success');
+      requestAnimationFrame(() => panel.classList.add('puzzle-success'));
     }
   });
 }
