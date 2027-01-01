@@ -1,5 +1,5 @@
 import './season-reader-progress-v1.js';
-import { mountAnswerTerminal } from './episode-answer-terminal.js?v=dos-prompt-2';
+import { mountAnswerTerminal } from './episode-answer-terminal.js?v=dos-prompt-3';
 import { getReaderSession } from './account-progress.js';
 import { puzzleService } from './puzzle-service.js';
 import { getPilotProgress, loadPilot, pilotPath, originsCount } from './origins-pilot.js?v=origins-locks-2';
@@ -72,6 +72,8 @@ if (progress && number > progress.nextEpisode) {
   const pilot = progress ? await loadPilot(episode[1]).catch(() => null) : null;
   const mountArtifact = number === 1 && pilot?.artifact === 'mammoth-incident-gd01'
     ? (await import('./episode-one-report.js?v=gd01')).mountIncidentReport : undefined;
+  const keyway = number === 2 && pilot?.artifact === 'goldwing-keyway';
+  const keywayArtifact = keyway ? (await import('./episode-two-keyway.js?v=pcb04')).mountKeyway : undefined;
   const next = number > 0 ? [...document.querySelectorAll('.episode-nav a')].find(a => a.getAttribute('href') === pilotPath(number + 1)) : null;
   const locked = Boolean(progress && number === progress.nextEpisode && next);
   const gateNote = document.createElement('span');
@@ -80,7 +82,8 @@ if (progress && number > progress.nextEpisode) {
     gateNote.textContent = 'Solve this puzzle to continue.';
     next.before(gateNote);
   }
-  mountAnswerTerminal(document.getElementById('wheel-mount'), { episode: episode?.[1], slots: originsAnswerSlots, check: pilot?.check ?? (progress ? undefined : check), brief: pilot, mountArtifact,
+  mountAnswerTerminal(document.getElementById('wheel-mount'), { episode: episode?.[1], slots: originsAnswerSlots, check: pilot?.check ?? (progress ? undefined : check), brief: pilot,
+    mountArtifact: keywayArtifact ?? mountArtifact, artifactPrompt: keyway ? 'Trace a circuit all the way to OUT first.' : undefined,
     onSuccess(panel) {
       if (locked) {
         next.hidden = false;

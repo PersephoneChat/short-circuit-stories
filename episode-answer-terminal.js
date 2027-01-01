@@ -4,7 +4,7 @@ export function normalizeAnswer(value) {
   return value.trim().replace(/[_\s]+/g, '_').toUpperCase();
 }
 
-export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuccess, mountArtifact }) {
+export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuccess, mountArtifact, artifactPrompt = 'Join the report fragments first.' }) {
   const panel = document.createElement('section');
   panel.className = 'episode-puzzle puzzle-inline answer-terminal';
   panel.setAttribute('aria-labelledby', 'answer-terminal-title');
@@ -61,7 +61,7 @@ export function mountAnswerTerminal(mount, { episode, check, brief, slots, onSuc
     const guess = input.value.trim();
     if (!guess) return;
     if (artifactReady && !artifactReady()) {
-      print('Join the report fragments first.');
+      print(artifactPrompt);
       return;
     }
     const answer = normalizeAnswer(guess);
