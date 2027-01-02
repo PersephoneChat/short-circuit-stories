@@ -78,6 +78,8 @@ if (progress && number > progress.nextEpisode) {
   const inspectionArtifact = inspection ? (await import('./episode-three-inspection.js?v=journal-uv-1')).mountInspection : undefined;
   const contact = number === 4 && pilot?.artifact === 'globetec-contact-mask';
   const contactArtifact = contact ? (await import('./episode-four-contact.js?v=mask-1')).mountContactRecovery : undefined;
+  const ladder = number === 5 && pilot?.artifact === 'cloudkicker-four-feed';
+  const ladderArtifact = ladder ? (await import('./episode-five-ladder.js?v=ladder-1')).mountLadder : undefined;
   const next = number > 0 ? [...document.querySelectorAll('.episode-nav a')].find(a => a.getAttribute('href') === pilotPath(number + 1)) : null;
   const locked = Boolean(progress && number === progress.nextEpisode && next);
   const gateNote = document.createElement('span');
@@ -87,8 +89,8 @@ if (progress && number > progress.nextEpisode) {
     next.before(gateNote);
   }
   mountAnswerTerminal(document.getElementById('wheel-mount'), { episode: episode?.[1], slots: originsAnswerSlots, check: pilot?.check ?? (progress ? undefined : check), brief: pilot,
-    mountArtifact: inspectionArtifact ? head => inspectionArtifact(head, pilot.journal) : contactArtifact ?? keywayArtifact ?? mountArtifact,
-    artifactPrompt: contact ? 'Restore the contact image before entering its symbol match.' : inspection ? 'Recover both UV markings first.' : keyway ? 'Trace a circuit all the way to OUT first.' : undefined,
+    mountArtifact: inspectionArtifact ? head => inspectionArtifact(head, pilot.journal) : ladderArtifact ?? contactArtifact ?? keywayArtifact ?? mountArtifact,
+    artifactPrompt: ladder ? 'Bring all four stages online before entering the control mode.' : contact ? 'Restore the contact image before entering its symbol match.' : inspection ? 'Recover both UV markings first.' : keyway ? 'Trace a circuit all the way to OUT first.' : undefined,
     onSuccess(panel) {
       if (locked) {
         next.hidden = false;
